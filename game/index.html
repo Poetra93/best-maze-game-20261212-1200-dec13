@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Brass Conservatory — a clockwork greenhouse maze</title>
+<style>
+  html, body {
+    margin: 0; height: 100%; overflow: hidden; background: #07181f;
+    display: grid; place-items: center;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  #game {
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    display: block; touch-action: none; cursor: pointer;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720"
+  aria-label="The Brass Conservatory: gather every sunseed in the hedge maze to unlock the glass exit door before dawn, while moth wardens hunt you. Arrow keys or WASD to move, Shift to dash, click a cell to walk there."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
